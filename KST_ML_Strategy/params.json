@@ -1,0 +1,22 @@
+{
+  "symbol": "BTCUSDT",
+  "start_date": "2020-01-01",
+  "end_date": "2024-12-31",
+  
+  "kst_parameters": {
+    "roc_periods": [10, 15, 20, 30],
+    "sma_periods": [10, 10, 10, 15],
+    "signal_period": 9
+  },
+  
+  "risk_management": {
+    "position_size": 0.10,
+    "stop_loss_atr_multiplier": 2.0,
+    "min_holding_bars": 10
+  },
+  
+  "backtest_settings": {
+    "initial_cash": 100000,
+    "commission": 0.001
+  }
+}
