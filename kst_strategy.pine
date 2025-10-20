@@ -19,6 +19,9 @@ smalen4 = input.int(15, "SMA Length 4", minval=1)
 // Signal line period
 siglen = input.int(9, "Signal Length", minval=1)
 
+// Cooldown period
+cooldownPeriod = input.int(10, "Cooldown Period (Candles)", minval=0)
+
 // ===========================
 // KST Calculation
 // ===========================
@@ -43,18 +46,25 @@ signal = ta.sma(kst, siglen)
 // ===========================
 // Trading Logic
 // ===========================
+var int lastTradeBar = na
+
 // Long condition: KST crosses above Signal line
 longCondition = ta.crossover(kst, signal)
 
 // Short condition: KST crosses below Signal line
 shortCondition = ta.crossunder(kst, signal)
 
-// Execute trades
-if longCondition
+// Check if cooldown period has passed
+canTrade = na(lastTradeBar) or (bar_index - lastTradeBar) >= cooldownPeriod
+
+// Execute trades with cooldown
+if longCondition and canTrade
     strategy.entry("Long", strategy.long)
+    lastTradeBar := bar_index
     
-if shortCondition
+if shortCondition and canTrade
     strategy.entry("Short", strategy.short)
+    lastTradeBar := bar_index
 
 // ===========================
 // Plotting

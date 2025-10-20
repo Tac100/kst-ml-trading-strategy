@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Optuna
+optuna_study.db
+optuna_study.db-shm
+optuna_study.db-wal
+*.db
+*.db-journal
+
+# Results
+results/
+backtests/
+optimizations/
+logs/
+*.log
+
+# Data files (exclude large market data)
+KST_LEAN_Project/data/
+*.zip
+*.csv
+
+# Keep only essential data structure
+!KST_LEAN_Project/data/readme.md
+!KST_LEAN_Project/data/option/readme.md
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
